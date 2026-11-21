@@ -172,5 +172,11 @@
     "xbtConfirmed": 28,
     "totalProbed": 51932,
     "alive": 3434
+  },
+  {
+    "generatedAt": "2026-11-19T06:16:05.040Z",
+    "xbtConfirmed": 30,
+    "totalProbed": 67614,
+    "alive": 4371
   }
 ]
