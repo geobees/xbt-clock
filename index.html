@@ -697,7 +697,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       </div>
       <div class="ranges" id="r-price"></div>
       <div class="chartbox"><canvas id="c-price"></canvas></div>
-      <p class="note">USD via NonKYC BTCB2/USDT and Neoxa XBT/USDC, averaged. History is recorded by the stats Worker, so it starts when the Worker went live.</p>
+      <p class="note">USD via NonKYC XBT/USDT and Neoxa XBT/USDC, averaged. History is recorded by the stats Worker, so it starts when the Worker went live.</p>
     </div>
     <div class="stack">
       <div class="tile"><span class="k">Block height</span><b id="tl-h">—</b><span class="sub" id="tl-h-sub">&nbsp;</span></div>
@@ -1659,10 +1659,25 @@ async function fetchNonkyc(){
   // Best-effort against NonKYC's public v2 market endpoint. If their
   // schema differs, this will throw and simply degrade to "—" — swap
   // the path/field names here if needed.
-  const d = await fetchJSON(SOURCES.nonkyc + '/market/getbysymbol/BTCB2_USDT');
+  // NonKYC relisted the coin as XBT (asset page: "XBT (BTCB2 / Blake2b fork)"),
+  // so the market is XBT_USDT now; BTCB2_USDT stays as a fallback in case the
+  // old symbol is still served.
+  let d = null, lastErr = null;
+  for (const sym of ['XBT_USDT', 'BTCB2_USDT']){
+    try {
+      const r = await fetchJSON(SOURCES.nonkyc + '/market/getbysymbol/' + sym);
+      if (r && (r.lastPrice ?? r.last ?? r.close) != null){ d = r; break; }
+    } catch (e){ lastErr = e; }
+  }
+  if (!d) throw lastErr || new Error('NonKYC XBT_USDT returned no price');
   const price = d.lastPrice ?? d.last ?? d.close ?? null;
-  const changePercent = d.changePercent ?? d.change ?? d.priceChangePercent ?? null;
-  const volume = d.volumeQuote ?? d.quoteVolume ?? d.volume ?? null;
+  // XBT_USDT has no change field: derive 24h change from yesterdayPrice.
+  // Its `volume` is in XBT (base), so convert to USDT for the quote volume.
+  const px = parseFloat(price), yp = parseFloat(d.yesterdayPrice);
+  const changePercent = d.changePercent ?? d.change ?? d.priceChangePercent ??
+    (isFinite(px) && isFinite(yp) && yp > 0 ? ((px - yp) / yp * 100).toFixed(2) : null);
+  const volume = d.volumeQuote ?? d.quoteVolume ??
+    (d.volume != null && isFinite(px) ? (parseFloat(d.volume) * px).toFixed(2) : null);
   state.nonkyc = { lastPrice: price, changePercent, quoteVolume24h: volume };
 }
 
