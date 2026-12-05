@@ -697,7 +697,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
       </div>
       <div class="ranges" id="r-price"></div>
       <div class="chartbox"><canvas id="c-price"></canvas></div>
-      <p class="note">USD via NonKYC XBT/USDT and Neoxa XBT/USDC, averaged. History is recorded by the stats Worker, so it starts when the Worker went live.</p>
+      <p class="note">USD via NonKYC XBT/USDT. History is recorded by the stats Worker, so it starts when the Worker went live.</p>
     </div>
     <div class="stack">
       <div class="tile"><span class="k">Block height</span><b id="tl-h">—</b><span class="sub" id="tl-h-sub">&nbsp;</span></div>
@@ -853,18 +853,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         <div class="stat-val sm" id="st-supply">—</div>
         <div class="stat-sub" id="st-supply-pct">—</div>
       </div>
-      <div class="stat-block">
-        <div class="stat-label">Halving Era</div>
-        <div class="stat-val" id="st-era">—</div>
-      </div>
     </div>
 
     <div class="corner tr">
-      <div class="stat-block">
-        <div class="stat-label">Neoxa · XBT/USDC</div>
-        <div class="exch-row"><span class="exch-tag">$</span><span class="stat-val px-val" id="st-neoxa-px">—</span></div>
-        <div class="stat-sub" id="st-neoxa-chg">—</div>
-      </div>
       <div class="stat-block">
         <div class="stat-label">NonKYC · XBT/USDT</div>
         <div class="exch-row"><span class="exch-tag">$</span><span class="stat-val px-val" id="st-nonkyc-px">—</span></div>
@@ -874,6 +865,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
         <div class="stat-label">Market Cap</div>
         <div class="stat-val sm" id="st-mcap">—</div>
         <div class="stat-sub" id="st-vol">vol —</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">Halving Era</div>
+        <div class="stat-val" id="st-era">—</div>
       </div>
     </div>
 
@@ -1074,7 +1069,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <div class="card about"><h3>Where the numbers come from</h3><ul>
       <li><b>Chain data</b> comes from the mempool.guide explorer, with mempool.kilombino.com as a backup, compared on every update.</li>
       <li><b>Supply, issued %, halvings</b> are calculated from block height using the 210,000-block halving schedule.</li>
-      <li><b>Price</b> comes from USD-stablecoin markets (NonKYC and Neoxa). USDT and USDC count as $1.</li>
+      <li><b>Price</b> comes from the NonKYC XBT/USDT market. USDT counts as $1.</li>
       <li><b>DATUM vs Stratum</b>: DATUM means the miner built its own block template; Stratum means the pool built it.</li>
       <li><b>Node counts</b> come from the B2B Node Census. Counts only, never addresses.</li>
       <li>Every number shows how old it is. If a source stops answering, the site keeps the last good data and labels it.</li></ul></div>
@@ -1089,7 +1084,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     <tr><td><b>mempool.guide</b><br><span style="color:var(--mute)">mempool.space-compatible API</span></td><td>Block tip and recent blocks, difficulty adjustment, 3-day hashrate, fee tiers, mempool size and incoming transactions, recent transactions, fee replacements (RBF), miner coinbase tags (propagation report), and the block, transaction and address lookups.</td></tr>
     <tr><td><b>mempool.kilombino.com</b></td><td>Backup chain explorer, compared against mempool.guide on every update.</td></tr>
     <tr><td><b><a href="https://cesspool.lol" target="_blank" rel="noopener" style="color:inherit">cesspool.lol</a></b><br><span style="color:var(--mute)">cesspool.lol/api/v1</span></td><td>Spam grades for each block (pristine, tainted, foul, raw) and the share of block weight taken by sewage transactions, shown on the block strip, the LIVE box, the Since last block list and the block details. Graded against Plumb and stock Knots policy; <a href="https://cesspool.lol/about/" target="_blank" rel="noopener" style="color:var(--accent)">how grading works</a>.</td></tr>
-    <tr><td><b>Neoxa Exchange</b><br><span style="color:var(--mute)">neoxa.exchange</span></td><td>XBT/USDC and XBT/USDT price, 24h change and volume.</td></tr>
     <tr><td><b>NonKYC Exchange</b><br><span style="color:var(--mute)">api.nonkyc.io</span></td><td>XBT/USDT price, bid/ask, 24h change and volume.</td></tr>
     <tr><td><b>XBT stats Worker</b><br><span style="color:var(--mute)">Cloudflare Worker + D1 database</span></td><td>Records a sample every minute and keeps block history, so the charts, mining pool shares, 24h high/low and fee totals have history behind them.</td></tr>
     <tr><td><b>XBT crawler</b></td><td>Network node counts, versions and history. Counts only, never addresses.</td></tr>
@@ -1233,8 +1227,6 @@ window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(
      • mempool.guide          — mempool.space-compatible REST API for
                                  this chain: tip height, recent blocks,
                                  difficulty-adjustment, mining hashrate.
-     • neoxa.exchange         — XBT/USDC ticker (REST API documented
-                                 at neoxa.exchange/api-docs).
      • api.nonkyc.io          — XBT/USDT ticker. NonKYC's public v2
                                  market endpoint is assumed here
                                  (getbysymbol); adjust SOURCES.nonkyc
@@ -1277,7 +1269,6 @@ const CONFIG = {
 
 const SOURCES = {
   mempool: 'https://mempool.guide/api',
-  neoxa:   'https://neoxa.exchange/api',
   nonkyc:  'https://api.nonkyc.io/api/v2',
 };
 
@@ -1314,7 +1305,6 @@ let state = {
   diffAdj: null,
   hashrate: null,
   currentDifficulty: null,
-  neoxa: null,
   nonkyc: null,
   feesRecommended: null,   // {fastestFee, halfHourFee, hourFee, economyFee, minimumFee}
   mempoolStats: null,      // {count, vsize, usage, maxmempool}
@@ -1650,10 +1640,6 @@ async function fetchMempoolStats(){
 async function fetchReplacements(){
   const d = await fetchJSON(SOURCES.mempool + '/v1/replacements');
   state.replacements = Array.isArray(d) ? d : [];
-}
-async function fetchNeoxa(){
-  const d = await fetchJSON(SOURCES.neoxa + '/exchange/ticker/BTCB2_USDC');
-  if (d && d.success && d.ticker) state.neoxa = d.ticker;
 }
 async function fetchNonkyc(){
   // Best-effort against NonKYC's public v2 market endpoint. If their
@@ -2017,14 +2003,6 @@ function render(){
   document.getElementById('st-era').textContent = toRoman(era + 1);
 
   // Top-right: exchanges
-  if (state.neoxa){
-    document.getElementById('st-neoxa-px').textContent = fmtPrice(parseFloat(state.neoxa.lastPrice));
-    const chg = parseFloat(state.neoxa.changePercent);
-    const chgEl = document.getElementById('st-neoxa-chg');
-    chgEl.textContent = fmtPct(chg) + ' 24h';
-    chgEl.className = 'stat-sub ' + (chg >= 0 ? 'up' : 'dn');
-    document.getElementById('st-neoxa-px').style.color = isFinite(chg) ? (chg >= 0 ? 'var(--accent)' : 'var(--danger)') : '';
-  }
   if (state.nonkyc){
     document.getElementById('st-nonkyc-px').textContent = fmtPrice(parseFloat(state.nonkyc.lastPrice));
     const chg = parseFloat(state.nonkyc.changePercent);
@@ -2037,7 +2015,7 @@ function render(){
   if (avgPx != null){
     document.getElementById('st-mcap').textContent = fmtUSD(avgPx * supplyAtHeight(asOfHeight));
   }
-  const vols = [state.neoxa && parseFloat(state.neoxa.quoteVolume24h), state.nonkyc && parseFloat(state.nonkyc.quoteVolume24h)]
+  const vols = [state.nonkyc && parseFloat(state.nonkyc.quoteVolume24h)]
     .filter(v => isFinite(v));
   if (vols.length){
     document.getElementById('st-vol').textContent = 'vol ' + fmtUSD(vols.reduce((a,b)=>a+b,0));
@@ -2228,12 +2206,10 @@ function drawPropPie(tally, total){
 
 // ── Recent Transactions ───────────────────────────────────────────────────
 function currentAvgPrice(){
-  // Volume-weighted rather than a simple average — more accurate given the
-  // two exchanges' liquidity already differs, and scales cleanly to more
-  // exchanges as XBT gets listed elsewhere, without ever needing to decide
-  // which single exchange is "the most liquid one" to switch to.
+  // NonKYC is the only price source since Neoxa closed (Dec 2026). Kept as a
+  // volume-weighted list so a new exchange is one more entry in `sources`
+  // (and in pxNow/chgNow/volNow, the corner and the Stats tab).
   const sources = [
-    { px: state.neoxa && parseFloat(state.neoxa.lastPrice), vol: state.neoxa && parseFloat(state.neoxa.quoteVolume24h) },
     { px: state.nonkyc && parseFloat(state.nonkyc.lastPrice), vol: state.nonkyc && parseFloat(state.nonkyc.quoteVolume24h) },
   ].filter(s => isFinite(s.px));
   if (!sources.length) return null;
@@ -3077,8 +3053,6 @@ async function refreshChain(){
   document.getElementById('lastUpdated').textContent = 'updated ' + new Date().toLocaleTimeString('en-US',{timeZone:state.selectedTZ});
 }
 async function refreshMarket(){
-  try { await fetchNeoxa(); setAlert('neoxa', null); }
-  catch (e){ setAlert('neoxa', 'Neoxa (XBT/USDC) ticker unavailable.', 'warn'); }
   try { await fetchNonkyc(); setAlert('nonkyc', null); }
   catch (e){ setAlert('nonkyc', 'NonKYC (XBT/USDT) ticker unavailable — endpoint may need adjusting.', 'warn'); }
   render();
@@ -3572,9 +3546,9 @@ var API=window.XBT_API,$=function(i){return document.getElementById(i)};
 function T(id,v){var e=$(id);if(e)e.textContent=v}
 function fin(x){return typeof x==='number'&&isFinite(x)}
 function usd(n,d){return fin(n)?'$'+n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d==null?2:d}):'—'}
-function pxNow(){var a=[state.neoxa&&parseFloat(state.neoxa.lastPrice),state.nonkyc&&parseFloat(state.nonkyc.lastPrice)].filter(fin);return a.length?a.reduce(function(s,v){return s+v},0)/a.length:null}
-function chgNow(){var a=[state.neoxa&&parseFloat(state.neoxa.changePercent),state.nonkyc&&parseFloat(state.nonkyc.changePercent)].filter(fin);return a.length?a[0]:null}
-function volNow(){var a=[state.neoxa&&parseFloat(state.neoxa.quoteVolume24h),state.nonkyc&&parseFloat(state.nonkyc.quoteVolume24h)].filter(fin);return a.length?a.reduce(function(s,v){return s+v},0):null}
+function pxNow(){var a=[state.nonkyc&&parseFloat(state.nonkyc.lastPrice)].filter(fin);return a.length?a.reduce(function(s,v){return s+v},0)/a.length:null}
+function chgNow(){var a=[state.nonkyc&&parseFloat(state.nonkyc.changePercent)].filter(fin);return a.length?a[0]:null}
+function volNow(){var a=[state.nonkyc&&parseFloat(state.nonkyc.quoteVolume24h)].filter(fin);return a.length?a.reduce(function(s,v){return s+v},0):null}
 function avgBT(){var iv=(state.blocks||[]).slice(-144).map(function(b){return b.interval}).filter(function(x){return x>0&&x<7200});return iv.length?iv.reduce(function(s,v){return s+v},0)/iv.length:CONFIG.TARGET_BLOCK_SECONDS}
 function mmss(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function dt(ms){return new Date(ms).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
