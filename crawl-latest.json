@@ -1,187 +1,187 @@
 {
-  "generatedAt": "2026-12-02T01:51:38.203Z",
+  "generatedAt": "2026-12-07T01:51:58.444Z",
   "forkCheckHeight": 961700,
   "forkCheckHash": "000000000000000dad1e87a57075c9fc7b2486bac1efecede686671f6dbb8c4c",
   "stats": {
-    "totalProbed": 71240,
-    "alive": 4378,
+    "totalProbed": 73290,
+    "alive": 4231,
     "xbtConfirmed": 24,
-    "seeds": 64043,
-    "blake2bBitAdvertised": 250,
-    "servicesKnown": 4378,
-    "addressSpaceSize": 80008,
-    "addressSpaceServicesKnown": 35798,
-    "addressSpaceBlake2bAdvertised": 2163,
-    "censusSeeds": 187,
-    "censusConfirmed": 19
+    "seeds": 65361,
+    "blake2bBitAdvertised": 267,
+    "servicesKnown": 4231,
+    "addressSpaceSize": 82745,
+    "addressSpaceServicesKnown": 38287,
+    "addressSpaceBlake2bAdvertised": 2238,
+    "censusSeeds": 191,
+    "censusConfirmed": 21
   },
   "peers": [
     {
-      "ip": "82.9.109.96",
-      "port": 8333,
+      "ip": "97.91.192.209",
+      "port": 9333,
       "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "158.174.25.164",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "46.62.234.108",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "74.78.5.117",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.1/Knots:20260508rc4/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "2806:2f0:56e1:c022:9dd:51fa:bcc7:ea05",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "136.38.118.73",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
+      "startHeight": 985108,
+      "services": "268438601"
     },
     {
       "ip": "129.228.37.230",
       "port": 8333,
       "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984430,
+      "startHeight": 985108,
       "services": "268438537"
     },
     {
-      "ip": "97.91.192.209",
-      "port": 9333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438601"
-    },
-    {
-      "ip": "49.13.153.8",
+      "ip": "174.56.179.159",
       "port": 8333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438601"
-    },
-    {
-      "ip": "193.92.36.68",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "108.215.156.14",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984273,
-      "services": "268438537"
-    },
-    {
-      "ip": "2a02:a31a:40dd:8980:a53c:1760:83f8:99e",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268436489"
-    },
-    {
-      "ip": "47.203.64.175",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "2a00:23c8:8605:4a01:d2b4:9547:38d0:6bc7",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "80.0.247.77",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.2(Undersector XBT)/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "107.173.15.207",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "110.148.144.97",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438537"
-    },
-    {
-      "ip": "109.202.217.194",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438601"
-    },
-    {
-      "ip": "47.195.111.187",
-      "port": 8333,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
-      "services": "268438601"
-    },
-    {
-      "ip": "71.194.53.121",
-      "port": 8334,
-      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984430,
+      "userAgent": "/Satoshi:29.4.1/Knots:20260508rc4/",
+      "startHeight": 985108,
       "services": "268438537"
     },
     {
       "ip": "75.85.89.127",
       "port": 8335,
       "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984431,
+      "startHeight": 985108,
       "services": "268438537"
+    },
+    {
+      "ip": "50.47.202.58",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "107.173.15.207",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "2600:1700:8e41:4bc3::7",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438541"
+    },
+    {
+      "ip": "71.194.53.121",
+      "port": 8334,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "104.184.214.132",
+      "port": 8333,
+      "userAgent": "/xbtd:0.27.2/",
+      "startHeight": 985108,
+      "services": "268438605"
+    },
+    {
+      "ip": "136.38.118.73",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "47.195.111.187",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438601"
+    },
+    {
+      "ip": "193.92.36.68",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "158.174.25.164",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "108.215.156.14",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "2806:2f0:56e1:c022:9dd:51fa:bcc7:ea05",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "47.203.64.175",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438537"
+    },
+    {
+      "ip": "49.13.153.8",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268438601"
+    },
+    {
+      "ip": "2a02:a31a:40dd:8980:a53c:1760:83f8:99e",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
+      "startHeight": 985108,
+      "services": "268436489"
+    },
+    {
+      "ip": "66.185.205.87",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985109,
+      "services": "268438537"
+    },
+    {
+      "ip": "172.103.66.225",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985109,
+      "services": "268438537"
+    },
+    {
+      "ip": "2600:1701:464:20b0:8a01:a99a:ca8f:9464",
+      "port": 8333,
+      "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
+      "startHeight": 985109,
+      "services": "268438605"
     },
     {
       "ip": "71.191.76.176",
       "port": 8333,
       "userAgent": "/Satoshi:29.4.1/Knots:20260508/",
-      "startHeight": 984431,
+      "startHeight": 985109,
       "services": "268438537"
     },
     {
       "ip": "81.131.87.38",
       "port": 8333,
       "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984431,
+      "startHeight": 985109,
       "services": "268438537"
     },
     {
       "ip": "90.247.198.86",
       "port": 8333,
       "userAgent": "/Satoshi:29.4.2/Knots:20260508/",
-      "startHeight": 984431,
+      "startHeight": 985109,
       "services": "268438537"
     }
   ]
