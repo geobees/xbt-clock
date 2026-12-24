@@ -1317,7 +1317,8 @@ let state = {
 // Persist loaded blocks across page reloads (localStorage) so a manual
 // browser refresh doesn't force a full multi-page backfill again — it
 // picks up right where it left off and just fetches whatever's new since.
-const BLOCKS_CACHE_KEY = 'xbtClockBlocks_v1';
+const BLOCKS_CACHE_KEY = 'xbtClockBlocks_v2';   // v1 held lists with gaps written by earlier loads
+try { localStorage.removeItem('xbtClockBlocks_v1'); } catch(e){}
 function loadCachedBlocks(){
   try {
     const raw = localStorage.getItem(BLOCKS_CACHE_KEY);
@@ -1484,6 +1485,12 @@ async function fetchTipAndBlocks(){
   const tip = await fetchJSON(SOURCES.mempool + '/blocks/tip/height');
   state.tipHeight = tip;
 
+  // A list restored from localStorage can contain holes; sweep once per load.
+  if (state.blocks.length && !state._gapsChecked){
+    state._gapsChecked = true;
+    try { await repairBlockGaps(); } catch(e){}
+  }
+
   // Only do the expensive multi-page block backfill once; after that,
   // just prepend newly-seen blocks on refresh. Fetched as concurrent
   // batches (stepping back by an assumed 10 blocks/page from the known
@@ -1520,6 +1527,7 @@ async function fetchTipAndBlocks(){
       // are always false) — i.e. the "blocks disappear on refresh" bug.
       state.blocks = finalizeBlocks([...state.blocks, ...fresh.map(mapRawBlock)]);
       if (fresh.length){
+        try { await repairBlockGaps(); } catch(e){}   // tab asleep for a while => hole before the newest page
         playArrival(soundKind); // one cue per batch, not per block
         triggerBlockArrivalAnimation();
         bpNewBlockPending = true; // consumed exactly once by the next bpRenderAll() call
