@@ -1447,6 +1447,39 @@ async function fetchJSON(url){
   return res.json();
 }
 
+// Block pages are fetched through a shared proxy that can answer 429/5xx
+// under load. A page that fails once must not silently become a hole in the
+// ring, so retry with backoff, and sweep for height gaps afterwards.
+async function fetchJSONRetry(url, tries = 4){
+  let err;
+  for (let i = 0; i < tries; i++){
+    try { return await fetchJSON(url); }
+    catch(e){ err = e; await new Promise(r => setTimeout(r, 500 * Math.pow(2, i) + Math.random() * 300)); }
+  }
+  throw err;
+}
+async function repairBlockGaps(maxPages = 150){
+  for (let round = 0; round < 3; round++){
+    const hs = state.blocks.map(b => b.height).sort((a,b) => a - b);
+    const pages = [];
+    for (let i = 1; i < hs.length; i++){
+      if (hs[i] - hs[i-1] > 1){
+        for (let top = hs[i] - 1; top >= hs[i-1] + 1; top -= 10) pages.push(top);
+      }
+    }
+    if (!pages.length) return;
+    const todo = pages.slice(0, maxPages), raw = [];
+    for (let i = 0; i < todo.length; i += 4){
+      const res = await Promise.allSettled(todo.slice(i, i + 4).map(h => fetchJSONRetry(SOURCES.mempool + '/v1/blocks/' + h)));
+      res.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) raw.push(...r.value); });
+    }
+    const known = new Set(state.blocks.map(b => b.height));
+    const fresh = raw.filter(b => !known.has(b.height) && b.height > CONFIG.FORK_HEIGHT);
+    if (!fresh.length) return;
+    state.blocks = finalizeBlocks([...state.blocks, ...fresh.map(mapRawBlock)]);
+  }
+}
+
 async function fetchTipAndBlocks(){
   const tip = await fetchJSON(SOURCES.mempool + '/blocks/tip/height');
   state.tipHeight = tip;
@@ -1458,7 +1491,7 @@ async function fetchTipAndBlocks(){
   // actual cause of the slow initial load; dedup in finalizeBlocks()
   // absorbs the minor overlaps this approximation can produce.
   if (state.blocks.length === 0){
-    const BATCH = 12;
+    const BATCH = 6;
     const heights = [];
     let cursor = tip;
     for (let p = 0; p < CONFIG.BLOCK_PAGES_ON_LOAD && cursor > CONFIG.FORK_HEIGHT; p++){
@@ -1468,10 +1501,11 @@ async function fetchTipAndBlocks(){
     const collected = [];
     for (let i = 0; i < heights.length; i += BATCH){
       const batch = heights.slice(i, i + BATCH);
-      const results = await Promise.allSettled(batch.map(h => fetchJSON(SOURCES.mempool + '/v1/blocks/' + h)));
+      const results = await Promise.allSettled(batch.map(h => fetchJSONRetry(SOURCES.mempool + '/v1/blocks/' + h)));
       results.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) collected.push(...r.value); });
     }
     state.blocks = finalizeBlocks(collected.filter(b => b.height > CONFIG.FORK_HEIGHT).map(mapRawBlock));
+    try { await repairBlockGaps(); } catch(e){}
   } else if (tip > state.blocks[state.blocks.length - 1].height){
     const page = await fetchJSON(SOURCES.mempool + '/v1/blocks/' + tip);
     if (Array.isArray(page)){
@@ -1595,10 +1629,10 @@ async function ensureHistoryCoverage(targetSec){
                    // harmless, finalizeBlocks() dedupes by height
   }
 
-  const BATCH = 12; // concurrent requests per round-trip through the proxy
+  const BATCH = 6; // concurrent requests per round-trip through the proxy
   for (let i = 0; i < heights.length; i += BATCH){
     const batch = heights.slice(i, i + BATCH);
-    const results = await Promise.allSettled(batch.map(h => fetchJSON(SOURCES.mempool + '/v1/blocks/' + h)));
+    const results = await Promise.allSettled(batch.map(h => fetchJSONRetry(SOURCES.mempool + '/v1/blocks/' + h)));
     const raw = [];
     results.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) raw.push(...r.value); });
     if (raw.length){
@@ -1610,6 +1644,7 @@ async function ensureHistoryCoverage(targetSec){
     haveSec = (Date.now() - oldest.ts) / 1000;
     if (haveSec >= targetSec || oldest.height <= CONFIG.FORK_HEIGHT) break;
   }
+  try { await repairBlockGaps(); } catch(e){}
 }
 
 async function fetchDifficulty(){
@@ -2590,12 +2625,17 @@ const CP_LABELS = {pristine:'Pristine', tainted:'Tainted', foul:'Foul', raw:'Raw
 const cpGrades = new Map();      // hash -> {grade, share, sewageTx, grayTx, url}
 const cpBatchAt = new Map();     // batch number -> last fetch ms
 let cpVersion = null, cpBusy = false;
+let cpDirectOK = true, cpPauseUntil = 0;
 async function cpGetJSON(url){
-  try {                                            // direct first (works if CORS is open)
-    const r = await fetch(url, {cache:'no-store'});
-    if (r.ok) return await r.json();
-  } catch(e){}
-  return fetchJSON(url);                           // fall back to the Worker relay
+  if (Date.now() < cpPauseUntil) throw new Error('cesspool paused');
+  if (cpDirectOK){
+    try {                                          // direct first (works if CORS is open)
+      const r = await fetch(url, {cache:'no-store'});
+      if (r.ok) return await r.json();
+    } catch(e){ cpDirectOK = false; }              // CORS closed: stop trying, use the relay only
+  }
+  try { return await fetchJSON(url); }             // Worker relay
+  catch(e){ cpPauseUntil = Date.now() + 5 * 60000; throw e; }   // relay refused/limited: pause 5 min
 }
 function cpIngest(data){
   const list = Array.isArray(data) ? data : (data && (data.blocks || Object.values(data))) || [];
