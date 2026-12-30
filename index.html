@@ -1067,7 +1067,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   <h1 class="page">About</h1><p class="lede">How this site works, where its numbers come from and what it keeps about you.</p>
   <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start" id="about-grid">
     <div class="card about"><h3>Where the numbers come from</h3><ul>
-      <li><b>Chain data</b> comes from the mempool.guide explorer, with mempool.kilombino.com as a backup, compared on every update.</li>
+      <li><b>Chain data</b> comes from the mempool.lazarus-xbt.xyz explorer, with mempool.kilombino.com as a backup, compared on every update.</li>
       <li><b>Supply, issued %, halvings</b> are calculated from block height using the 210,000-block halving schedule.</li>
       <li><b>Price</b> comes from the NonKYC XBT/USDT market. USDT counts as $1.</li>
       <li><b>DATUM vs Stratum</b>: DATUM means the miner built its own block template; Stratum means the pool built it.</li>
@@ -1081,8 +1081,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   <h2 class="eyebrow">Data sources</h2>
   <div class="card"><div class="tbl"><table>
     <tr><th>Source</th><th>Used for</th></tr>
-    <tr><td><b>mempool.guide</b><br><span style="color:var(--mute)">mempool.space-compatible API</span></td><td>Block tip and recent blocks, difficulty adjustment, 3-day hashrate, fee tiers, mempool size and incoming transactions, recent transactions, fee replacements (RBF), miner coinbase tags (propagation report), and the block, transaction and address lookups.</td></tr>
-    <tr><td><b>mempool.kilombino.com</b></td><td>Backup chain explorer, compared against mempool.guide on every update.</td></tr>
+    <tr><td><b>mempool.lazarus-xbt.xyz</b><br><span style="color:var(--mute)">mempool.space-compatible API</span></td><td>Block tip and recent blocks, difficulty adjustment, 3-day hashrate, fee tiers, mempool size and incoming transactions, recent transactions, fee replacements (RBF), miner coinbase tags (propagation report), and the block, transaction and address lookups.</td></tr>
+    <tr><td><b>mempool.kilombino.com</b></td><td>Backup chain explorer, compared against mempool.lazarus-xbt.xyz on every update.</td></tr>
     <tr><td><b><a href="https://cesspool.lol" target="_blank" rel="noopener" style="color:inherit">cesspool.lol</a></b><br><span style="color:var(--mute)">cesspool.lol/api/v1</span></td><td>Spam grades for each block (pristine, tainted, foul, raw) and the share of block weight taken by sewage transactions, shown on the block strip, the LIVE box, the Since last block list and the block details. Graded against Plumb and stock Knots policy; <a href="https://cesspool.lol/about/" target="_blank" rel="noopener" style="color:var(--accent)">how grading works</a>.</td></tr>
     <tr><td><b>NonKYC Exchange</b><br><span style="color:var(--mute)">api.nonkyc.io</span></td><td>XBT/USDT price, bid/ask, 24h change and volume.</td></tr>
     <tr><td><b>XBT stats Worker</b><br><span style="color:var(--mute)">Cloudflare Worker + D1 database</span></td><td>Records a sample every minute and keeps block history, so the charts, mining pool shares, 24h high/low and fee totals have history behind them.</td></tr>
@@ -1224,7 +1224,7 @@ window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(
    *since the fork*, with the real chain height shown underneath.
 
    Data sources (each fails independently and degrades gracefully):
-     • mempool.guide          — mempool.space-compatible REST API for
+     • mempool.lazarus-xbt.xyz          — mempool.space-compatible REST API for
                                  this chain: tip height, recent blocks,
                                  difficulty-adjustment, mining hashrate.
      • api.nonkyc.io          — XBT/USDT ticker. NonKYC's public v2
@@ -1268,7 +1268,7 @@ const CONFIG = {
 };
 
 const SOURCES = {
-  mempool: 'https://mempool.guide/api',
+  mempool: 'https://mempool.lazarus-xbt.xyz/api',
   nonkyc:  'https://api.nonkyc.io/api/v2',
 };
 
@@ -3083,7 +3083,7 @@ async function refreshChain(){
     syncScrubBounds();
     setAlert('chain', null);
   } catch (e){
-    setAlert('chain', 'mempool.guide unreachable — chain data may be stale: ' + e.message, 'danger');
+    setAlert('chain', 'mempool.lazarus-xbt.xyz unreachable — chain data may be stale: ' + e.message, 'danger');
   }
   try { await fetchDifficulty(); setAlert('diff', null); }
   catch (e){ setAlert('diff', 'Difficulty-adjustment endpoint failed.', 'warn'); }
